@@ -51,6 +51,7 @@ interface Payment {
   fee_total: string;
   processing_total: string;
   payment_provider?: string | null;
+  whop_payment_id?: string | null;
   revolut_order_id?: string | null;
 }
 
@@ -946,7 +947,7 @@ export default function ApplicationDetailsPage() {
                     color: "#1B1B1B",
                   }}
                 >
-                  {payment?.revolut_order_id || payment?.transaction_id || details.reference_number || "N/A"}
+                  {payment?.whop_payment_id || payment?.revolut_order_id || payment?.transaction_id || details.reference_number || "N/A"}
                 </span>
               </div>
               <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: "4px" }}>
@@ -972,7 +973,7 @@ export default function ApplicationDetailsPage() {
                     color: "#1B1B1B",
                   }}
                 >
-                  {payment?.payment_provider === "revolut" ? "Revolut" : payment ? "Stripe" : "N/A"}
+                  {payment?.payment_provider === "whop" ? "Whop" : payment?.payment_provider === "revolut" ? "Revolut" : payment ? "Stripe" : "N/A"}
                 </span>
               </div>
             </div>
